@@ -1,4 +1,5 @@
 const express = require('express');
+const bodyParser = require('body-parser');
 const app = express();
 const router = express.Router();
  
@@ -18,6 +19,8 @@ router.get('/logout', (req, res) => {
   res.send('Hello World, This is logout router');
 });
  
+// Add middleware before routes
+app.use(bodyParser.json());
 app.use('/', router);
  
 app.listen(process.env.PORT || 3000, () => {
